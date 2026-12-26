@@ -32,7 +32,7 @@ def test_prepare_rejects_rare_churn_class():
 
 
 def test_prepare_rejects_no_useful_features():
-    data = pd.DataFrame({"customer_id": range(20), "gone": ["Y", "N"] * 10})
+    data = pd.DataFrame({"constant_feature": [1] * 20, "gone": ["Y", "N"] * 10})
     with pytest.raises(ValueError, match="no useful columns"):
         churn.prepare(data, "gone", "Y")
 
