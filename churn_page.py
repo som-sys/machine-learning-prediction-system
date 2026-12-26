@@ -5,6 +5,12 @@ import streamlit as st
 import churn
 import history
 
+@st.cache_resource(show_spinner=False)
+def cached_churn_model(features, left):
+    """Reuse the fitted model during Streamlit reruns for the same uploaded data."""
+    return churn.train(features, left)
+
+
 LEFT_WORDS = ("yes", "1", "true", "churned", "left", "dropped", "discontinued")
 
 
@@ -19,8 +25,8 @@ def show(kind):
         file.seek(0)
         data = pd.read_csv(file)
         features, left = pick_columns(data, kind)
-        model, average_row, scores = churn.train(features, left)
-    except (ValueError, UnicodeDecodeError) as problem:
+        model, average_row, scores = cached_churn_model(features, left)
+    except (ValueError, UnicodeDecodeError, pd.errors.EmptyDataError, pd.errors.ParserError) as problem:
         st.error(f"That didn't work: {problem}")
         return
 
