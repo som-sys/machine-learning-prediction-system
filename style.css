@@ -1,0 +1,40 @@
+.stApp { background: radial-gradient(circle at 10% 0%, #134e4a 0%, #07171a 45%), #07171a; }
+.block-container { max-width: 950px; }
+
+.banner {
+    background: linear-gradient(120deg, #047857, #0d9488, #b45309);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-top: 4.5rem;
+}
+.banner h1, .banner p { color: white; margin: 0; padding: 0; }
+
+/* hide the default line under the tabs */
+.stTabs [role="tablist"]::after, .react-aria-SelectionIndicator { display: none !important; }
+.stTabs [role="tab"] { background: #10282b; padding: 0 22px; border-radius: 999px; }
+.stTabs [role="tab"][aria-selected="true"] {
+    background: linear-gradient(90deg, #0d9488, #b45309);
+    color: white;
+}
+
+/* floating history box, bottom left */
+.st-key-history_box {
+    position: fixed;
+    left: 1.5rem;
+    top: 4.5rem;
+    z-index: 999;
+    width: 280px !important;
+    background: #10282b;
+    border: 2px solid #2dd4bf;
+    border-radius: 24px;
+    padding: .8rem;
+}
+
+/* layout: history beside the banner, centred tabs and switch */
+.st-key-history_box { top: 11.5rem; bottom: auto; left: calc(50% - 700px); border-width: 1px; }
+.stTabs { margin-top: 1rem; }
+.stTabs [role="tablist"] { justify-content: center; }
+.stElementContainer:has(.stRadio) { width: 100% !important; }
+.stRadio { width: 100% !important; display: flex; flex-direction: column; align-items: center; }
+@media (max-width: 1450px) { .st-key-history_box { position: static; width: 100% !important; } }
