@@ -1,47 +1,100 @@
 # ML Prediction System
 
-A Streamlit app that estimates which customers or products you are likely to lose, and can
-also predict any column from your own CSV.
+A small Streamlit project with two ways to explore supervised machine learning: estimate churn risk from historical customer or product data, or train a model to predict a target column from a CSV.
 
 ## Features
-- **Churn:** switch between customers and products, upload past data and see the risk for one
-  case, the main factors behind it and what-if comparisons.
-- **Predict anything:** compares a linear model with a random forest and predicts new rows.
-- **Recent checks:** a floating list of your latest results, cleared when the page is refreshed.
 
-## Run it
-    python -m pip install -r requirements.txt
-    python -m streamlit run app.py
+### Churn analysis
+- Choose a customer or product dataset and identify the column that marks a record as lost.
+- Exclude ID columns or fields that would only be known after the outcome.
+- Train a logistic regression pipeline with missing-value handling, scaling and one-hot encoding.
+- Review recall, precision and ROC AUC on a held-out portion of the uploaded data.
+- Estimate risk for a new case, inspect model-based feature contributions and compare simple what-if changes.
 
-## Try it with the sample data
-All files in `sample_data/` are randomly generated for testing. They are not real records.
+### Predict a column
+- Upload historical data and choose a target column.
+- Compare Ridge/logistic regression with a random forest using cross-validation.
+- Upload new rows and download predictions.
+
+### Recent checks
+A small session-only panel keeps recent churn checks until the page is refreshed.
+
+## Run locally
+
+Requires Python 3.10 or newer.
+
+```bash
+git clone https://github.com/som-sys/machine-learning-prediction-system.git
+cd machine-learning-prediction-system
+python -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install and launch:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Try the included sample files
+
+All CSVs in `sample_data/` are synthetic examples, not real customer or property records.
 
 | File | Where to use it |
 |---|---|
-| `customers.csv` | Churn, Customer |
-| `products.csv` | Churn, Product |
-| `houses_train.csv` | Predict anything: choose `price_lakhs`, then Train |
-| `houses_new.csv` | Predict anything: the rows to predict |
+| `customers.csv` | Churn tab → Customer |
+| `products.csv` | Churn tab → Product |
+| `houses_train.csv` | Predict anything → choose `price_lakhs` |
+| `houses_new.csv` | Rows to predict after training |
 
-## Project layout
-| File | What it does |
-|---|---|
-| `app.py` | Page layout |
-| `churn_page.py`, `csv_page.py` | The two tabs |
-| `churn.py` | Churn model, scores and explanations |
-| `preprocessing.py` | Data cleaning shared by both tabs |
-| `history.py` | Recent checks box |
-| `style.css` | Colours and layout |
-| `tests/` | Model test (`python -m pytest`) |
+## How the models work
 
-## How it works
-The churn model is logistic regression, scored on 20% of rows held back from training.
-Missing values are filled in, numbers are scaled and text columns are one-hot encoded.
+For churn, rows with missing targets are removed and the selected target is converted to a binary label. The model uses a stratified train/test split; the displayed precision, recall and ROC AUC are calculated on the held-out rows.
+
+For general prediction, the app treats a numeric target with many unique values as a regression task and other targets as classification. It compares two simple models using cross-validation and then fits the best-scoring pipeline on all labelled rows. The displayed score is a mean cross-validation score, not a separate final test-set result.
+
+Preprocessing is fitted within each model pipeline so imputers, scalers and encoders are learned from the training folds.
 
 ## Limitations
-- The churn column needs two values, with at least 10 rows of each.
-- What-if results reflect patterns in past data, not proof of cause.
-- Columns only known after a customer left will make results look falsely good.
 
-## Credits
-Built with Python, scikit-learn and Streamlit, with help from an AI assistant.
+- Churn analysis needs at least 10 examples in each target class.
+- General prediction needs enough examples in every class to form cross-validation folds.
+- The target-type heuristic is intentionally simple; choose the target carefully.
+- Exclude identifiers and fields that leak information from after the event being predicted.
+- Feature contributions and what-if comparisons describe model patterns, not causes or guarantees.
+- These examples are for learning and exploration, not high-stakes business decisions.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `app.py` | Main Streamlit interface |
+| `churn.py` | Churn preparation, training, scoring and explanations |
+| `churn_page.py`, `csv_page.py` | Churn and general-prediction tabs |
+| `preprocessing.py` | Shared cleaning and model pipelines |
+| `history.py` | Session-only recent checks |
+| `style.css` | Small visual styling layer |
+| `sample_data/` | Synthetic CSV examples |
+| `tests/` | Automated model and input tests |
+
+## Built with
+
+Python, pandas, NumPy, scikit-learn, Streamlit and pytest.
