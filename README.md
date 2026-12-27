@@ -114,3 +114,10 @@ python -m pytest -q
 | `style.css` | Small visual styling layer |
 | `sample_data/` | Synthetic CSV examples |
 | `tests/` | Automated model and input tests |
+
+
+## A check on real measurements
+
+I also ran the same preprocessing workflow on the [UCI Wine dataset](https://archive.ics.uci.edu/dataset/109/wine) by Aeberhard and Forina (CC BY 4.0), included with scikit-learn. This is a separate three-class task using 13 chemical measurements from 178 wines. Run `python wine_benchmark.py` locally.
+
+With five stratified folds (seed 42), the majority baseline got 71/178 correct. Logistic regression got 175/178 and random forest got 174/178. A difference of one wine is too small for me to call a clear winner. Each prediction came from a model trained without that row. This exercise doesn't establish how well either model predicts churn.
