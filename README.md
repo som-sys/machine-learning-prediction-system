@@ -1,5 +1,25 @@
 # Predicting churn and house prices
 
+### What happened on unseen rows?
+
+![Model comparison](results.png)
+
+Run `python evaluate.py` to repeat the experiment on the included synthetic files. I held out 20% with seed 42, stratifying churn. This separate example uses the app's preprocessing pipeline.
+
+| Model | Churn ROC AUC ↑ | House price MAE in lakhs ↓ |
+|---|---:|---:|
+| Logistic regression / Ridge | 0.916 | 4.45 |
+| Random forest | 0.896 | 5.64 |
+
+The simpler models led on this split. Logistic regression missed 13 of 64 customers who left and flagged 6 of 56 who stayed. For a retention campaign I'd compare the cost of those misses with the cost of unnecessary offers before changing the threshold.
+
+Shuffling the plan column lowered AUC by 0.172 on average across ten repeats, more than tenure (0.108), monthly charge (0.086) or support calls (0.060). That measures model reliance, not causality. The samples are small and synthetic, so I would retest on later real records before making decisions.
+
+```mermaid
+flowchart LR
+  A[CSV] --> B[Train and test split] --> C[Fit preprocessing on training rows] --> D[Predict held out rows] --> E[Score errors]
+```
+
 I built this Streamlit app to compare predictions with outcomes I can check. The churn tab estimates which customers or products might be lost. The second tab lets you choose a column to predict in your own data.
 
 For a quick example, train on [houses_train.csv](sample_data/houses_train.csv), choose **price_lakhs**, then upload [houses_new.csv](sample_data/houses_new.csv) to estimate prices for new properties.
