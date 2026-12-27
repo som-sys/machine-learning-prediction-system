@@ -1,22 +1,22 @@
-# ML Prediction System
+# Predicting churn and house prices
 
-A small Streamlit project with two ways to explore supervised machine learning: estimate churn risk from historical customer or product data, or train a model to predict a target column from a CSV.
+I built this Streamlit app to compare predictions with outcomes I can check. The churn tab estimates which customers or products might be lost. The second tab lets you choose a column to predict in your own data.
 
-## Features
+For a quick example, train on [houses_train.csv](sample_data/houses_train.csv), choose **price_lakhs**, then upload [houses_new.csv](sample_data/houses_new.csv) to estimate prices for new properties.
 
-### Churn analysis
+## Churn analysis
 - Choose a customer or product dataset and identify the column that marks a record as lost.
 - Exclude ID columns or fields that would only be known after the outcome.
 - Train a logistic regression pipeline with missing-value handling, scaling and one-hot encoding.
 - Review recall, precision and ROC AUC on a held-out portion of the uploaded data.
 - Estimate risk for a new case, inspect model-based feature contributions and compare simple what-if changes.
 
-### Predict a column
+## Predict a column
 - Upload historical data and choose a target column.
 - Compare Ridge/logistic regression with a random forest using cross-validation.
 - Upload new rows and download predictions.
 
-### Recent checks
+## Recent checks
 A small session-only panel keeps recent churn checks until the page is refreshed.
 
 ## Run locally
@@ -94,7 +94,3 @@ python -m pytest -q
 | `style.css` | Small visual styling layer |
 | `sample_data/` | Synthetic CSV examples |
 | `tests/` | Automated model and input tests |
-
-## Built with
-
-Python, pandas, NumPy, scikit-learn, Streamlit and pytest.

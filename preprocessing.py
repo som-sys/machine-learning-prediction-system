@@ -14,9 +14,9 @@ def clean_columns(table):
             text = table[name].astype("string").str.strip().replace("", pd.NA)
             numbers = pd.to_numeric(text, errors="coerce")
             if text.notna().any() and numbers.notna().sum() >= 0.95 * text.notna().sum():
-                table[name] = numbers.astype(float)  # numbers saved as text
+                table[name] = numbers.astype(float)
             elif text.nunique() > 50:
-                table = table.drop(columns=name)  # names, IDs, comments
+                table = table.drop(columns=name)
                 continue
             else:
                 table[name] = text.astype(object).where(text.notna(), np.nan)

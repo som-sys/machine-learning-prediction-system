@@ -21,7 +21,6 @@ def prepare(data, target, left_value, ignore=()):
 
 
 def train(features, left):
-    # Keep 20% aside so the scores come from rows the model has never seen.
     x_train, x_test, y_train, y_test = train_test_split(
         features, left, test_size=0.2, stratify=left, random_state=42)
 
