@@ -1,0 +1,241 @@
+customer_id,months_with_us,monthly_charge,plan,support_calls,churn
+1,60,97.91,One year,3,No
+2,7,33.82,One year,3,No
+3,49,109.84,Monthly,4,Yes
+4,24,55.31,Monthly,0,Yes
+5,39,108.55,Monthly,2,Yes
+6,6,65.52,Two year,3,No
+7,48,35.5,Monthly,4,No
+8,14,118.07,Two year,5,No
+9,64,96.46,One year,4,No
+10,19,82.41,One year,0,No
+11,1,97.84,Monthly,4,Yes
+12,12,116.41,Monthly,3,Yes
+13,51,30.9,Monthly,1,No
+14,17,47.87,Monthly,1,Yes
+15,26,111.47,Two year,2,Yes
+16,57,97.62,One year,3,No
+17,17,47.69,One year,4,Yes
+18,70,101.32,Two year,1,No
+19,38,117.65,Monthly,0,No
+20,50,116.77,One year,3,No
+21,41,70.09,One year,0,No
+22,19,33.17,Monthly,1,No
+23,38,59.0,Monthly,5,No
+24,34,45.06,Two year,2,Yes
+25,60,118.19,One year,3,No
+26,10,115.85,Monthly,3,Yes
+27,41,79.34,One year,2,No
+28,49,30.22,Two year,3,No
+29,13,69.45,Monthly,2,Yes
+30,48,46.56,Monthly,1,No
+31,6,59.87,One year,5,Yes
+32,25,92.66,One year,3,Yes
+33,67,111.53,One year,5,No
+34,14,73.38,Monthly,4,Yes
+35,24,117.09,Two year,2,No
+36,35,71.02,One year,3,Yes
+37,65,33.42,Monthly,3,No
+38,25,40.87,Monthly,4,Yes
+39,65,102.19,Two year,1,No
+40,23,52.21,Monthly,3,No
+41,17,108.77,One year,5,Yes
+42,55,34.12,One year,4,No
+43,31,86.8,Two year,1,Yes
+44,54,70.58,Monthly,2,No
+45,19,84.18,Monthly,0,Yes
+46,17,42.61,Monthly,2,Yes
+47,55,55.91,Two year,3,No
+48,69,43.14,Monthly,2,No
+49,70,45.36,One year,1,No
+50,31,121.2,Monthly,1,Yes
+51,9,37.5,Monthly,1,Yes
+52,71,56.18,Monthly,1,No
+53,60,87.57,One year,2,No
+54,49,38.81,Monthly,0,No
+55,40,72.59,Monthly,0,No
+56,1,64.57,One year,3,Yes
+57,9,43.37,Two year,1,Yes
+58,14,119.56,One year,4,Yes
+59,23,101.63,Monthly,2,No
+60,6,117.52,Monthly,5,Yes
+61,27,121.48,Monthly,2,Yes
+62,3,64.16,One year,2,Yes
+63,68,96.07,One year,0,No
+64,11,46.39,One year,2,Yes
+65,16,68.76,Monthly,3,Yes
+66,32,75.32,One year,2,No
+67,28,59.54,Monthly,6,Yes
+68,24,79.23,Two year,2,Yes
+69,25,85.46,Monthly,2,Yes
+70,14,92.24,Monthly,3,Yes
+71,5,30.15,Two year,2,Yes
+72,47,52.7,Monthly,2,Yes
+73,22,42.93,Monthly,2,Yes
+74,21,76.64,Monthly,2,No
+75,31,90.89,Two year,4,Yes
+76,71,96.61,Two year,5,No
+77,28,87.3,Monthly,2,No
+78,19,45.48,Monthly,2,No
+79,23,107.92,One year,2,No
+80,7,84.22,Monthly,6,Yes
+81,50,111.0,One year,1,Yes
+82,40,76.1,One year,1,Yes
+83,22,67.31,Two year,0,No
+84,31,64.53,One year,3,No
+85,44,78.3,Monthly,5,Yes
+86,55,101.75,Monthly,3,Yes
+87,37,92.68,Monthly,3,Yes
+88,23,119.06,One year,2,No
+89,12,35.85,Monthly,0,Yes
+90,4,100.09,One year,3,Yes
+91,27,81.22,Two year,2,Yes
+92,15,92.08,One year,3,Yes
+93,28,124.69,One year,3,Yes
+94,12,84.34,Monthly,2,Yes
+95,49,41.03,Monthly,0,Yes
+96,34,71.13,One year,1,No
+97,27,103.92,Monthly,1,Yes
+98,14,89.99,Two year,5,Yes
+99,32,64.98,Two year,4,Yes
+100,68,44.7,Monthly,8,Yes
+101,4,40.4,Monthly,2,Yes
+102,20,51.32,Monthly,5,Yes
+103,10,63.4,Monthly,2,Yes
+104,63,32.29,Monthly,2,No
+105,42,38.79,Monthly,4,No
+106,49,38.89,Monthly,5,No
+107,36,76.35,Monthly,2,Yes
+108,39,58.59,Monthly,1,No
+109,69,55.89,Two year,2,No
+110,44,121.64,Monthly,1,Yes
+111,32,105.95,Monthly,3,Yes
+112,5,112.77,Monthly,1,Yes
+113,28,81.58,Monthly,2,Yes
+114,9,43.84,One year,4,No
+115,3,93.56,Two year,0,No
+116,64,97.34,Monthly,4,No
+117,70,77.33,One year,5,No
+118,13,121.12,One year,2,Yes
+119,8,57.38,One year,1,No
+120,51,116.2,One year,6,Yes
+121,11,93.53,Two year,5,Yes
+122,63,77.07,Monthly,1,No
+123,58,98.6,One year,2,Yes
+124,16,72.48,Monthly,1,Yes
+125,35,81.67,Monthly,4,Yes
+126,54,111.48,Monthly,1,Yes
+127,26,102.1,One year,2,No
+128,68,54.42,One year,0,No
+129,57,75.12,Monthly,3,Yes
+130,29,52.53,Monthly,4,Yes
+131,69,116.02,One year,2,No
+132,63,62.75,Monthly,2,No
+133,68,44.04,One year,2,No
+134,29,82.51,Two year,4,No
+135,48,58.27,One year,2,No
+136,15,46.05,Monthly,2,No
+137,23,118.9,Two year,0,No
+138,10,74.23,Two year,4,Yes
+139,15,55.78,Monthly,2,Yes
+140,37,88.01,One year,0,No
+141,57,53.36,Monthly,0,Yes
+142,46,64.96,Monthly,1,Yes
+143,41,112.72,Monthly,5,Yes
+144,49,64.26,One year,2,Yes
+145,16,33.41,Monthly,6,Yes
+146,48,94.92,Monthly,2,No
+147,56,75.4,Monthly,4,Yes
+148,55,61.49,Monthly,5,No
+149,45,79.01,Monthly,2,No
+150,51,86.14,One year,0,No
+151,46,30.92,Monthly,5,Yes
+152,67,52.65,Monthly,3,No
+153,26,58.37,Two year,2,Yes
+154,17,55.27,Monthly,5,Yes
+155,27,110.26,Monthly,4,Yes
+156,4,46.72,One year,2,Yes
+157,10,37.26,Monthly,4,Yes
+158,20,82.1,Monthly,2,No
+159,14,49.28,Monthly,5,Yes
+160,12,68.5,One year,4,No
+161,47,56.67,Monthly,4,Yes
+162,64,83.65,Two year,1,No
+163,48,66.07,Monthly,3,Yes
+164,16,123.58,Monthly,2,No
+165,1,84.48,One year,5,Yes
+166,61,54.25,Two year,2,No
+167,59,65.68,One year,0,No
+168,57,75.17,Two year,2,Yes
+169,33,43.31,One year,4,No
+170,37,111.99,One year,2,No
+171,39,111.35,Two year,1,Yes
+172,38,95.9,One year,3,No
+173,28,41.64,One year,1,No
+174,33,118.62,Monthly,1,Yes
+175,16,93.41,Monthly,4,Yes
+176,18,73.39,Two year,2,Yes
+177,39,60.76,One year,2,No
+178,54,41.47,Monthly,3,No
+179,62,31.61,Monthly,4,No
+180,16,48.87,One year,4,No
+181,42,54.31,One year,2,No
+182,45,110.66,Monthly,0,No
+183,54,109.29,Monthly,3,Yes
+184,5,109.88,Monthly,1,Yes
+185,2,84.21,Monthly,0,Yes
+186,14,79.91,Monthly,4,Yes
+187,42,98.81,One year,3,Yes
+188,51,107.94,Monthly,2,Yes
+189,38,124.92,One year,6,Yes
+190,66,66.45,Monthly,4,No
+191,22,100.32,Two year,3,No
+192,48,86.09,Monthly,1,Yes
+193,25,75.91,Two year,3,No
+194,4,102.19,Monthly,2,Yes
+195,44,57.67,Monthly,0,No
+196,19,121.93,Two year,4,Yes
+197,58,45.51,One year,4,No
+198,37,114.61,Monthly,2,Yes
+199,23,73.83,One year,2,Yes
+200,4,106.46,One year,1,No
+201,62,35.88,Monthly,3,No
+202,35,102.6,Monthly,2,Yes
+203,3,102.14,One year,2,Yes
+204,20,44.56,Monthly,0,Yes
+205,9,70.84,Monthly,2,Yes
+206,57,49.22,Monthly,3,No
+207,6,88.18,Monthly,5,Yes
+208,30,80.87,Two year,1,Yes
+209,50,115.54,Monthly,0,No
+210,6,66.96,One year,2,No
+211,55,75.12,One year,1,No
+212,42,30.03,Monthly,3,No
+213,48,116.01,Monthly,5,Yes
+214,47,105.61,Monthly,4,No
+215,67,106.01,One year,3,Yes
+216,40,114.23,Monthly,2,No
+217,31,49.02,One year,1,No
+218,12,111.01,Monthly,2,Yes
+219,3,116.03,One year,2,Yes
+220,17,116.87,One year,2,No
+221,17,115.67,Two year,2,Yes
+222,4,78.92,Monthly,1,Yes
+223,1,87.4,Monthly,3,Yes
+224,64,39.75,One year,2,No
+225,9,96.1,Monthly,3,Yes
+226,63,119.43,Two year,3,No
+227,64,103.82,One year,1,No
+228,31,45.14,Two year,3,No
+229,68,112.37,Two year,3,No
+230,15,80.96,One year,3,Yes
+231,43,43.94,Monthly,2,Yes
+232,34,122.72,One year,2,No
+233,55,82.73,Monthly,2,No
+234,32,50.91,Monthly,4,Yes
+235,61,93.15,Monthly,2,Yes
+236,61,34.27,Monthly,3,No
+237,15,76.13,Monthly,2,Yes
+238,55,115.89,Monthly,4,No
+239,17,70.36,Two year,3,No
+240,11,54.11,Monthly,2,Yes
