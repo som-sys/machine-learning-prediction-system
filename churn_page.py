@@ -4,6 +4,7 @@ import streamlit as st
 
 import churn
 import history
+from demo_data import CHURN_SAMPLES, choose_file
 
 @st.cache_resource(show_spinner=False)
 def cached_churn_model(features, left):
@@ -16,7 +17,7 @@ LEFT_WORDS = ("yes", "1", "true", "churned", "left", "dropped", "discontinued")
 
 def show(kind):
     """kind is either 'customer' or 'product'."""
-    file = st.file_uploader(f"Upload your {kind} data (CSV)", type="csv", key=f"{kind}_file")
+    file = choose_file(f"Upload your {kind} data (CSV)", f"{kind}_file", CHURN_SAMPLES[kind])
     if not file:
         st.info("Add a file with past records, including which ones you lost.")
         return

@@ -19,7 +19,7 @@ Shuffling the plan column lowered AUC by 0.172 on average across ten repeats, mo
 
 I built this Streamlit app to compare predictions with outcomes I can check. The churn tab estimates which customers or products might be lost. The second tab lets you choose a column to predict in your own data.
 
-For a quick example, train on [houses_train.csv](sample_data/houses_train.csv), choose **price_lakhs**, then upload [houses_new.csv](sample_data/houses_new.csv) to estimate prices for new properties.
+For a quick example, select the built-in house price history, choose **price_lakhs** and train the model. Select the built-in new-house sample or upload [houses_new.csv](sample_data/houses_new.csv) to estimate prices for new properties.
 
 ## Churn analysis
 - Choose a customer or product dataset and identify the column that marks a record as lost.
@@ -38,7 +38,7 @@ A small session-only panel keeps recent churn checks until the page is refreshed
 
 ## Run locally
 
-Requires Python 3.10 or newer.
+Use Python 3.12 (tested).
 
 ```bash
 git clone https://github.com/som-sys/machine-learning-prediction-system.git
@@ -73,6 +73,8 @@ All CSVs in `sample_data/` are synthetic examples, not real customer or property
 |---|---|
 | `customers.csv` | Churn tab → Customer |
 | `products.csv` | Churn tab → Product |
+| `customers_subscription.csv` | Churn tab → Customer, subscription scenario |
+| `products_seasonal.csv` | Churn tab → Product, seasonal scenario |
 | `houses_train.csv` | Predict anything → choose `price_lakhs` |
 | `houses_new.csv` | Rows to predict after training |
 

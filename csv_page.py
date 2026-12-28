@@ -5,6 +5,7 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.model_selection import cross_val_score
 
+from demo_data import choose_file
 from preprocessing import clean_columns, make_pipeline_for
 
 
@@ -58,7 +59,8 @@ def best_model(data, target):
 
 
 def show():
-    file = st.file_uploader("Upload past data with known answers (CSV)", type="csv")
+    file = choose_file("Upload past data with known answers (CSV)", "training_file",
+                       {"House price history": "houses_train.csv"})
     if not file:
         return
     try:
@@ -90,7 +92,8 @@ def show():
     )
     st.caption("This is a cross-validation score, not a separate final test-set result.")
 
-    new_file = st.file_uploader("Now upload the rows you want predicted", type="csv")
+    examples = {"New houses": "houses_new.csv"} if file.file_id == "sample:houses_train.csv" else {}
+    new_file = choose_file("Now upload the rows you want predicted", "prediction_file", examples)
     if not new_file:
         return
     try:
