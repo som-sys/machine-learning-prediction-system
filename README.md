@@ -2,7 +2,7 @@
 
 Which customers might leave, which products might be discontinued, and how much might a property sell for? This Streamlit project explores those questions with small supervised-learning models and comparison metrics.
 
-**Live demo:** not published yet. Run the dashboard locally using the instructions below.
+**Live demo:** [Open the Streamlit application](https://machine-learning-prediction-system-jwrrt7ycufeon3m9fsbwnh.streamlit.app/)
 
 ## Business questions
 

@@ -14,4 +14,8 @@ The churn model, preprocessing pipeline, comparison algorithms, evaluation scrip
 - Expanded README, updated guide and screenshots captured from the running local app.
 - Direct dependencies pinned to the tested versions.
 
-Run `python -m pytest -q` for verification. The public deployment and repository website field require GitHub/Streamlit account access.
+Run `python -m pytest -q` for verification.
+
+## Cloud deployment
+
+The [live Streamlit app](https://machine-learning-prediction-system-jwrrt7ycufeon3m9fsbwnh.streamlit.app/) was verified after updating Python-version-specific dependency pins. The original Python 3.12 test pins are retained; the existing Python 3.14 cloud runtime uses the compatible pandas, NumPy and scikit-learn versions observed in its installation logs. The deployed sample workflows were exercised in the browser.
